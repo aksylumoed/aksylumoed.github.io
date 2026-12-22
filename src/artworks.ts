@@ -156,6 +156,16 @@ function displayArtwork(index: number, subIndex: number = 0): void {
     imageToLoad = artwork.imagePath || '';
   }
 
+  // Let optional listeners (e.g. the voice agent on /lab/) know what is on screen.
+  // Fired when navigation starts, before the image has loaded.
+  window.dispatchEvent(new CustomEvent('artwork:shown', {
+    detail: {
+      id: artwork.id,
+      title: artwork.title,
+      subIndex: artwork.subImages && artwork.subImages.length > 0 ? subIndex : null,
+    },
+  }));
+
   // Adjust styles based on device
   if (window.innerWidth <= 780) {
     initialArtworkElement.style.maxWidth = maxWidthMobile;
@@ -281,6 +291,12 @@ export function navigateArtwork(direction: 'left' | 'right'): void {
     displayArtwork(currentArtworkIndex);
   }
 }
+
+// Optional listeners (e.g. the voice agent on /lab/) can request next/previous
+window.addEventListener('gallery:navigate', (e: Event) => {
+  const direction = (e as CustomEvent<{ direction: 'left' | 'right' }>).detail?.direction;
+  if (direction === 'left' || direction === 'right') navigateArtwork(direction);
+});
 
 // Update the keypress event to use navigateArtwork
 function handleKeyPress(event: KeyboardEvent): void {

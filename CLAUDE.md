@@ -25,20 +25,23 @@ src/                   TypeScript source
   config.ts            API_BASE_URL (AWS API Gateway endpoint)
   lang-switcher.ts     Language toggle UI component
   prevent-image-actions.ts  Disables right-click & drag on images
+  agent.ts             ElevenLabs voice agent for /lab/ (separate bundle: agent.bundle.js)
 
 objects/index.html     Gallery viewer page
 scan/index.html        QR scan landing page
 scan/scan.css          Scan page styles
 notes/index.html       Placeholder ("work in progress")
+lab/index.html         Hidden test copy of /objects/ with the voice agent (unlinked, noindex)
 png/                   High-res artwork images (* and *-fs8.png compressed variants)
 infrastructure/        AWS CloudFormation template (Lambda + DynamoDB stack)
+infrastructure/agent/  ElevenLabs agent config (CLI pull: agent, client tools, tests)
 ```
 
 ## Build & Deploy
 
 - `dist/` is **gitignored** — never commit it manually
 - On push to `master`, GitHub Actions (`.github/workflows/deploy.yml`):
-  1. Runs `npm install && npm run build` (Webpack → `dist/bundle.js` + `dist/scan.bundle.js`)
+  1. Runs `npm install && npm run build` (Webpack → `dist/bundle.js`, `dist/scan.bundle.js`, `dist/agent.bundle.js`)
   2. Force-adds `dist/` and force-pushes to `gh-pages` branch for Pages serving
 - **Do not run `npm run build` locally** — the workflow handles it
 
@@ -62,4 +65,5 @@ infrastructure/        AWS CloudFormation template (Lambda + DynamoDB stack)
 - **Image loading:** XHR + blob + FileReader for base64 preload with live progress
 - **i18n:** subscribe to language changes via `i18n.onLanguageChange(cb)`; use `data-i18n="key"` in HTML
 - **Asset protection:** right-click and drag disabled site-wide on images
+- **Voice agent hooks:** `displayArtwork()` dispatches `artwork:shown` ({id, title, subIndex}) on `window` when navigation starts; `artworks.ts` listens for `gallery:navigate` ({direction}). `agent.ts` uses only these events and never imports `artworks.ts`. Client tool names in `agent.ts` must match `infrastructure/agent/tool_configs/` exactly.
 - **Responsive widths:** `maxWidthPercentage` (desktop) and `maxWidthPercentageMobile` per artwork in `constants.ts`

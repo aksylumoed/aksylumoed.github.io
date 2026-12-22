@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>adndkr</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Code+Latin&display=swap" rel="stylesheet">
+    <!-- Test copy of /objects/ with the voice agent. Unlinked, not indexed, no GoatCounter. -->
+    <style>
+      .agent-control {
+        position: absolute;
+        top: 52px;
+        right: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        z-index: 10;
+      }
+      #agentTrigger {
+        font-family: inherit;
+        font-size: 14px;
+        color: #525252;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      #agentTrigger:hover { color: transparent; -webkit-text-stroke: 1px #525252; }
+      #agentTrigger[data-state="listening"],
+      #agentTrigger[data-state="speaking"] { color: #000; }
+      #agentTrigger[data-state="speaking"] { animation: agent-pulse 1.2s ease-in-out infinite; }
+      .agent-note { font-size: 10px; color: #a0a0a0; }
+      @keyframes agent-pulse { 50% { opacity: 0.4; } }
+      @media (max-width: 780px) {
+        .agent-control { top: 40px; right: 20px; }
+        #agentTrigger { font-size: 12px; }
+      }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" id="homeLink">●</a>
+    </div>
+
+    <div class="agent-control">
+        <button id="agentTrigger" type="button" title="Talk to an AI voice about the work">[talk]</button>
+        <span class="agent-note">ai voice · may be logged</span>
+    </div>
+
+    <div id="loadingIndicator">
+        <div id="fetchingText"></div>
+        <div id="progressText"></div>
+    </div>
+
+    <img id="initialArtwork">
+
+    <!-- Container for the navigation arrows on the bottom-right -->
+    <div id="navigationContainer" class="navigation-container">
+      <div class="navigation remote-navigation">
+        <div class="navigation-button up">&#94;</div>
+        <div class="horizontal-arrows">
+          <div class="navigation-button left">&#60;</div>
+          <div class="navigation-button right">&#62;</div>
+        </div>
+        <div class="navigation-button down">&#118;</div>
+      </div>
+    </div>
+
+    <!-- Container for deployed status, panel, title and description on the bottom-left -->
+    <div id="infoContainer" class="info-container">
+      <div id="deploymentStatus" class="deployment-status">
+        <span id="statusDot" class="status-dot status-loading"></span>
+        <span id="statusLabel" class="status-label"></span>
+      </div>
+
+      <div id="infoBody" class="info-body">
+        <div id="trajectoryPanel" class="trajectory-panel">
+          <div class="trajectory-header">
+            <span class="trajectory-divider">──────────────────</span>
+          </div>
+          <div id="trajectoryContent" class="trajectory-content"></div>
+        </div>
+        <div class="info-title-desc">
+          <p id="artworkTitle" class="artwork-title"></p>
+          <p id="artworkDescription" class="artwork-description"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>if (!window.location.hash) window.location.replace(window.location.href + '#/8');</script>
+    <!-- agent.bundle.js must load before DOMContentLoaded so it hears the first artwork:shown -->
+    <script src="../dist/bundle.js"></script>
+    <script src="../dist/agent.bundle.js"></script>
+  </body>
+</html>

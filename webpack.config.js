@@ -4,6 +4,7 @@ module.exports = {
   entry: {
     bundle: './src/artworks.ts',
     'scan.bundle': './src/scan.ts',
+    'agent.bundle': './src/agent.ts',
   },
   module: {
     rules: [

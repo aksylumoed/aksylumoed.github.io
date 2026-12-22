@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@elevenlabs/client": "^1.44.1",
     "typed.js": "^3.0.0"
   },
   "devDependencies": {
