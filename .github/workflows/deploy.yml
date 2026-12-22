@@ -37,13 +37,16 @@ jobs:
           touch _site/.nojekyll
           echo "Staged:" && ls -A _site
 
-      # gh-pages is rebuilt from scratch on every deploy: one commit holding only _site.
+      # gh-pages gets one fresh commit holding only _site. It's built inside the
+      # checkout, so git can see GitHub already has the images and sends only
+      # what changed (mostly dist/), instead of re-uploading every PNG.
       - name: Push to gh-pages
-        working-directory: _site
         run: |
-          git init -q -b gh-pages
           git config user.name 'GitHub Actions'
           git config user.email 'actions@github.com'
-          git add -A
+          git checkout -q --orphan gh-pages-deploy
+          git rm -rqf --cached .
+          git --work-tree=_site add -A
           git commit -q -m "deploy: ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+          git ls-tree --name-only HEAD
+          git push -f origin HEAD:gh-pages
