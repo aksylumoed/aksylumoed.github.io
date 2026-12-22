@@ -1,0 +1,26 @@
+{
+    "assignments": [],
+    "block_concurrent_calls": false,
+    "description": "Move to the next artwork in the gallery loop, when the visitor says 'next' or similar.",
+    "disable_interruptions": false,
+    "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+    },
+    "execution_mode": "immediate",
+    "expects_response": true,
+    "force_pre_tool_speech": false,
+    "interruption_mode": "allow",
+    "large_result_handling": {
+        "enabled": true,
+        "max_text_result_length": null,
+        "max_voice_result_length": null
+    },
+    "name": "nextArtwork",
+    "parameters": null,
+    "pre_tool_speech": "auto",
+    "response_timeout_secs": 3,
+    "tool_call_sound": null,
+    "tool_call_sound_behavior": "auto",
+    "tool_error_handling_mode": "auto",
+    "type": "client"
+}

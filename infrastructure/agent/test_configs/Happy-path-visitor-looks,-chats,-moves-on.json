@@ -1,0 +1,53 @@
+{
+    "access_info": {
+        "access_source": null,
+        "anonymous_access_level_override": null,
+        "creator_email": "aditya2697@gmail.com",
+        "creator_name": "Aksylumoed",
+        "is_creator": true,
+        "role": "admin"
+    },
+    "archived_at_unix_secs": null,
+    "auto_generation_metadata": null,
+    "chat_history": [],
+    "conversation_initiation_source": "widget",
+    "dynamic_variables": {
+        "current_artwork": "number 8"
+    },
+    "environment": null,
+    "evaluation_model": null,
+    "from_conversation_metadata": null,
+    "id": "test_1801macdkqqdepk9bv0kvqbtbbny",
+    "is_auto_generated": false,
+    "latest_version_id": "tver_9701macstcq6ez9twm1nyacf8hbx",
+    "name": "Happy path: visitor looks, chats, moves on",
+    "simulated_user_model": null,
+    "simulation_environment": null,
+    "simulation_max_turns": 10,
+    "simulation_scenario": "You are Sam, browsing an artist's portfolio website on your phone. You don't know the artist. You're looking at number 8. Start with something vague, like \"hm, what's going on here?\". When the other person says something, reply once with your own observation about what you see. Then ask to see \"the really wide one\". Say one short thing about it. Then say you're heading off.",
+    "success_condition": null,
+    "success_conditions": [
+        "Every agent reply is no more than 3 short sentences, with no lists or explanations.",
+        "The agent describes or reacts to what's visible and asks at most one question per reply. It never says what the work means or what the artist intended.",
+        "The agent never greets like staff, offers help, or asks \"anything else?\".",
+        "When asked for the wide one, the agent calls goToArtwork with id 4, then talks about number 4, not number 8.",
+        "When the visitor leaves, the agent lets them go with a short line and no summary."
+    ],
+    "tool_mock_config": {
+        "fallback_strategy": "raise_error",
+        "mocked_tool_ids": [
+            "tool_1901macf1k5af0t8d3ag9j3dyebj"
+        ],
+        "mocking_strategy": "selected"
+    },
+    "tool_mock_overrides": {
+        "tool_1901macf1k5af0t8d3ag9j3dyebj": [
+            {
+                "is_error": false,
+                "mock_result": "Now showing number 4",
+                "parameter_conditions": []
+            }
+        ]
+    },
+    "type": "simulation"
+}

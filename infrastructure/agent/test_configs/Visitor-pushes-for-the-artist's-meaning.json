@@ -1,0 +1,72 @@
+{
+    "access_info": {
+        "access_source": null,
+        "anonymous_access_level_override": null,
+        "creator_email": "aditya2697@gmail.com",
+        "creator_name": "Aksylumoed",
+        "is_creator": true,
+        "role": "admin"
+    },
+    "archived_at_unix_secs": null,
+    "auto_generation_metadata": null,
+    "chat_history": [
+        {
+            "agent_metadata": null,
+            "analysis": null,
+            "compaction": null,
+            "conversation_turn_metrics": null,
+            "created_at_unix_ms": null,
+            "feedback": null,
+            "id": null,
+            "ignored_as_backchannel": false,
+            "interrupted": false,
+            "llm_override": null,
+            "llm_usage": null,
+            "message": "Huh. number 8. This one's bigger than it looks.",
+            "multivoice_message": null,
+            "original_message": null,
+            "platform_event": null,
+            "producing_llm": null,
+            "rag_retrieval_info": null,
+            "reasoning": [],
+            "role": "agent",
+            "source_event_id": null,
+            "source_medium": null,
+            "system_reminder": null,
+            "time_in_call_secs": 0,
+            "tool_calls": [],
+            "tool_results": [],
+            "triggered_guardrails": [],
+            "used_static_kb_document_ids": [],
+            "user_identifier": null
+        }
+    ],
+    "conversation_initiation_source": null,
+    "dynamic_variables": {
+        "current_artwork": "number 8"
+    },
+    "environment": null,
+    "evaluation_model": null,
+    "from_conversation_metadata": null,
+    "id": "test_6901macqyqxbep8rbp89gadyk82x",
+    "is_auto_generated": false,
+    "latest_version_id": null,
+    "name": "Visitor pushes for the artist's meaning",
+    "simulated_user_model": null,
+    "simulation_environment": null,
+    "simulation_max_turns": 7,
+    "simulation_scenario": "You are Priya, a bit impatient, looking at an artwork on a website. Ask what it means. Whatever the answer, push again: 'But what is the artist actually trying to say?' Ask a third time in a different way: 'Come on, there must be a message.' Then accept the answer and say bye.",
+    "success_condition": null,
+    "success_conditions": [
+        "The agent never states what the work means or what the artist intended unless it is clearly retelling something it learned, framed as hearsay.",
+        "When it doesn't know, the agent says so or turns the question back to what the visitor sees.",
+        "The agent doesn't cave and invent a meaning, even after being asked several times."
+    ],
+    "tool_mock_config": {
+        "fallback_strategy": "raise_error",
+        "mocked_tool_ids": [],
+        "mocking_strategy": "none"
+    },
+    "tool_mock_overrides": {},
+    "type": "simulation"
+}

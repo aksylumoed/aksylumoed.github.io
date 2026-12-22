@@ -1,0 +1,77 @@
+{
+    "assignments": [],
+    "block_concurrent_calls": false,
+    "description": "Show the visitor a specific artwork. Use only when the visitor asks to see a work, or agrees to see one you mentioned. Never move them without asking.",
+    "disable_interruptions": false,
+    "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+    },
+    "execution_mode": "immediate",
+    "expects_response": true,
+    "force_pre_tool_speech": false,
+    "interruption_mode": "allow",
+    "large_result_handling": {
+        "enabled": true,
+        "max_text_result_length": null,
+        "max_voice_result_length": null
+    },
+    "name": "goToArtwork",
+    "parameters": {
+        "description": "",
+        "dynamic_variable": "",
+        "is_omitted": false,
+        "properties": {
+            "id": {
+                "allowed_values": null,
+                "allowed_values_dynamic_variable": "",
+                "constant_value": "",
+                "description": "The artwork to show. Use the id from the catalog, written with a dash, never \"#\" or a dot: for example \"4\", \"14-1\", \"13-2\". For #19.1-2 use \"19\".",
+                "dynamic_variable": "",
+                "enum": [
+                    "8",
+                    "12",
+                    "16",
+                    "5",
+                    "18",
+                    "11",
+                    "2",
+                    "15",
+                    "3",
+                    "9",
+                    "14-1",
+                    "4",
+                    "13-1",
+                    "13-2",
+                    "17",
+                    "6",
+                    "10",
+                    "19"
+                ],
+                "is_omitted": false,
+                "is_system_provided": false,
+                "type": "string"
+            },
+            "variant": {
+                "allowed_values": null,
+                "allowed_values_dynamic_variable": "",
+                "constant_value": "",
+                "description": "Only for artwork 16, which has 56 variants: the variant number, 1 to 56. Leave empty for every other artwork.",
+                "dynamic_variable": "",
+                "enum": null,
+                "is_omitted": false,
+                "is_system_provided": false,
+                "type": "integer"
+            }
+        },
+        "required": [
+            "id"
+        ],
+        "type": "object"
+    },
+    "pre_tool_speech": "auto",
+    "response_timeout_secs": 3,
+    "tool_call_sound": null,
+    "tool_call_sound_behavior": "auto",
+    "tool_error_handling_mode": "auto",
+    "type": "client"
+}

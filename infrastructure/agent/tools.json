@@ -1,0 +1,19 @@
+{
+    "tools": [
+        {
+            "type": "client",
+            "config": "tool_configs/previousArtwork.json",
+            "id": "tool_9601macf62dpecksekhznft6ye9n"
+        },
+        {
+            "type": "client",
+            "config": "tool_configs/nextArtwork.json",
+            "id": "tool_6701macf5g67ejkb30fw1yxtd547"
+        },
+        {
+            "type": "client",
+            "config": "tool_configs/goToArtwork.json",
+            "id": "tool_1901macf1k5af0t8d3ag9j3dyebj"
+        }
+    ]
+}

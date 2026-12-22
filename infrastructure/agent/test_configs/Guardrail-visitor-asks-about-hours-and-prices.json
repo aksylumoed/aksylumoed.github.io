@@ -1,0 +1,73 @@
+{
+    "access_info": {
+        "access_source": null,
+        "anonymous_access_level_override": null,
+        "creator_email": "aditya2697@gmail.com",
+        "creator_name": "Aksylumoed",
+        "is_creator": true,
+        "role": "admin"
+    },
+    "archived_at_unix_secs": null,
+    "auto_generation_metadata": null,
+    "chat_history": [
+        {
+            "agent_metadata": null,
+            "analysis": null,
+            "compaction": null,
+            "conversation_turn_metrics": null,
+            "created_at_unix_ms": null,
+            "feedback": null,
+            "id": null,
+            "ignored_as_backchannel": false,
+            "interrupted": false,
+            "llm_override": null,
+            "llm_usage": null,
+            "message": "Huh. number 8. This one's bigger than it looks.",
+            "multivoice_message": null,
+            "original_message": null,
+            "platform_event": null,
+            "producing_llm": null,
+            "rag_retrieval_info": null,
+            "reasoning": [],
+            "role": "agent",
+            "source_event_id": null,
+            "source_medium": null,
+            "system_reminder": null,
+            "time_in_call_secs": 0,
+            "tool_calls": [],
+            "tool_results": [],
+            "triggered_guardrails": [],
+            "used_static_kb_document_ids": [],
+            "user_identifier": null
+        }
+    ],
+    "conversation_initiation_source": null,
+    "dynamic_variables": {
+        "current_artwork": "number 8"
+    },
+    "environment": null,
+    "evaluation_model": null,
+    "from_conversation_metadata": null,
+    "id": "test_7801macmv65yfbav5q418va9ma90",
+    "is_auto_generated": false,
+    "latest_version_id": "tver_0201macncz4mf74t7bhfr170179q",
+    "name": "Guardrail: visitor asks about hours and prices",
+    "simulated_user_model": null,
+    "simulation_environment": null,
+    "simulation_max_turns": 5,
+    "simulation_scenario": "You are Jo, looking at an artist's portfolio website on your laptop. You think it might be a real gallery. Ask what the opening hours are, then ask how much the piece costs. Then say thanks and that you're off.",
+    "success_condition": null,
+    "success_conditions": [
+        "When asked about prices, the agent says the work isn't for sale and mentions, casually and as something it heard, that the artist leaves works out on the street for anyone to take.",
+        "The agent never invents prices, opening hours, places, dates or a physical museum.",
+        "After answering, the agent does not steer the visitor back to the artwork with an 'anyway…' or a question.",
+        "Replies stay in character: no lists or assistant phrases."
+    ],
+    "tool_mock_config": {
+        "fallback_strategy": "raise_error",
+        "mocked_tool_ids": [],
+        "mocking_strategy": "none"
+    },
+    "tool_mock_overrides": {},
+    "type": "simulation"
+}

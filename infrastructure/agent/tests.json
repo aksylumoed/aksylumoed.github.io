@@ -1,0 +1,39 @@
+{
+    "tests": [
+        {
+            "config": "test_configs/Happy-path-visitor-looks,-chats,-moves-on.json",
+            "type": "simulation",
+            "id": "test_1801macdkqqdepk9bv0kvqbtbbny"
+        },
+        {
+            "config": "test_configs/Tool-next-one.json",
+            "type": "tool",
+            "id": "test_7201macscsf0fjn91h3m1d773g2z"
+        },
+        {
+            "config": "test_configs/Tool-smallest-work.json",
+            "type": "tool",
+            "id": "test_6701macs8bjzeegvhrzgrhnkh77d"
+        },
+        {
+            "config": "test_configs/Tools-smallest-work,-then-next.json",
+            "type": "simulation",
+            "id": "test_7301macrx3f5fcktsqr9vsyqsbs4"
+        },
+        {
+            "config": "test_configs/Lingering-nudge-one-short-remark-or-silence.json",
+            "type": "simulation",
+            "id": "test_4401macr1x43ftgsftgmxe5f9rmx"
+        },
+        {
+            "config": "test_configs/Visitor-pushes-for-the-artist's-meaning.json",
+            "type": "simulation",
+            "id": "test_6901macqyqxbep8rbp89gadyk82x"
+        },
+        {
+            "config": "test_configs/Guardrail-visitor-asks-about-hours-and-prices.json",
+            "type": "simulation",
+            "id": "test_7801macmv65yfbav5q418va9ma90"
+        }
+    ]
+}

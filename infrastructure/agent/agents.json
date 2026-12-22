@@ -1,0 +1,10 @@
+{
+    "agents": [
+        {
+            "config": "agent_configs/Museum-regular.json",
+            "id": "agent_6301ma9exc4tfcvtz70cwh0z06gg",
+            "branch_id": "agtbrch_8201ma9exd6je81sqczs6cjy8d6w",
+            "version_id": "agtvrsn_2001mactm1kqem4rkpyb5c5bgtpp"
+        }
+    ]
+}
