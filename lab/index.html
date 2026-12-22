@@ -37,8 +37,21 @@
         cursor: pointer;
       }
       #agentTrigger:hover { color: #6f6f6f; }
-      #agentTrigger[data-state="speaking"] { animation: agent-pulse 2s ease-in-out infinite; }
-      @keyframes agent-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      /* Waveform: fixed 24px box, baseline in the middle; agent.ts sets each bar's top/height */
+      .agent-wave { position: relative; width: 12px; height: 24px; margin-bottom: 4px; }
+      .agent-wave span {
+        position: absolute;
+        top: 10px;
+        width: 2px;
+        height: 4px;
+        border-radius: 1px;
+        background: #6c6c6c; /* same grey as the description and arrows */
+      }
+      .agent-wave span:nth-child(1) { left: 0; }
+      .agent-wave span:nth-child(2) { left: 5px; }
+      .agent-wave span:nth-child(3) { left: 10px; }
+      .agent-wave[data-state="nomic"] span,
+      .agent-wave[data-state="error"] span { background: #c8a84b; }
       @media (max-width: 780px) {
         .agent-control { bottom: 66px; }
       }
@@ -50,7 +63,8 @@
     </div>
 
     <div class="agent-control">
-        <button id="agentTrigger" type="button" title="Talk to an AI voice about the work">[talk]</button>
+        <div id="agentWave" class="agent-wave" aria-hidden="true" data-state="idle"><span></span><span></span><span></span></div>
+        <button id="agentTrigger" type="button" aria-label="Talk to the voice in the room">[talk]</button>
     </div>
 
     <div id="loadingIndicator">

@@ -17,10 +17,19 @@ type State = 'idle' | 'connecting' | 'listening' | 'speaking' | 'nomic' | 'error
 const LABELS: Record<State, string> = {
   idle: '[talk]',
   connecting: '[...]',
-  listening: '[listening]',
-  speaking: '[talking]',
+  listening: '[end]',
+  speaking: '[end]',
   nomic: '[no mic]',
   error: '[try again]',
+};
+
+const ARIA: Record<State, string> = {
+  idle: 'Talk to the voice in the room',
+  connecting: 'Connecting',
+  listening: 'End conversation',
+  speaking: 'End conversation',
+  nomic: 'Microphone not available. Try again',
+  error: 'Could not connect. Try again',
 };
 
 let convo: VoiceConversation | null = null;
@@ -59,12 +68,96 @@ function fromCatalog(id: string, variant?: number): Shown | null {
   return { id: a.id, title: a.title, subIndex: hasVariants ? (variant ?? 1) - 1 : null };
 }
 
-function setState(state: State): void {
+let state: State = 'idle';
+
+function setState(next: State): void {
+  state = next;
   const el = document.getElementById('agentTrigger');
   if (el) {
-    el.textContent = LABELS[state];
-    el.dataset.state = state;
+    el.textContent = LABELS[next];
+    el.dataset.state = next;
+    el.setAttribute('aria-label', ARIA[next]);
   }
+  const wave = document.getElementById('agentWave');
+  if (wave) wave.dataset.state = next;
+  if (next === 'connecting' || next === 'listening' || next === 'speaking') startWave();
+}
+
+// ── Waveform ────────────────────────────────────────────────────────────────
+// Three bars on an invisible baseline in a fixed 24px box, so nothing moves
+// between states. The agent's voice grows the bars up from the baseline; the
+// visitor's voice grows them down (smaller, with a noise gate).
+
+const HALF = 12;            // px above / below the baseline
+const VISITOR_SCALE = 0.7;  // visitor bars reach 70% of the agent's height
+const NOISE_GATE = 0.08;    // ignore mic levels below this (room noise)
+const TICK = 4;             // idle tick height, centred on the baseline
+const MIN_BAR = 1.5;
+
+let waveFrame: number | undefined;
+const heights = [TICK, TICK, TICK];
+
+function bars(): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>('#agentWave span'));
+}
+
+type Dir = 'up' | 'down' | 'centre';
+
+function draw(dir: Dir): void {
+  bars().forEach((bar, i) => {
+    const h = heights[i];
+    const top = dir === 'up' ? HALF - h : dir === 'down' ? HALF : HALF - h / 2;
+    bar.style.top = `${top}px`;
+    bar.style.height = `${h}px`;
+  });
+}
+
+// Split frequency data into three bands (speech sits in the lower bins): 0..1 each
+function bands(data: Uint8Array, fallbackVolume: number): number[] {
+  const n = data.length;
+  if (!n) return [0.7, 1, 0.8].map(k => Math.min(1, fallbackVolume * 2 * k));
+  const ranges = [[0, 0.15], [0.15, 0.35], [0.35, 0.7]];
+  return ranges.map(([a, b]) => {
+    const from = Math.floor(n * a);
+    const to = Math.max(from + 1, Math.floor(n * b));
+    let sum = 0;
+    for (let i = from; i < to; i++) sum += data[i];
+    return Math.min(1, (sum / (to - from) / 255) * 1.6);
+  });
+}
+
+function startWave(): void {
+  if (waveFrame !== undefined) return;
+  const step = (t: number) => {
+    let dir: Dir = 'centre';
+    let targets = [TICK, TICK, TICK];
+
+    if (state === 'connecting') {
+      targets = [0, 1, 2].map(i => TICK + 4 * Math.sin(t / 160 + i) ** 2);
+    } else if (convo && state === 'speaking') {
+      dir = 'up';
+      targets = bands(convo.getOutputByteFrequencyData(), convo.getOutputVolume())
+        .map(v => Math.max(MIN_BAR, v * HALF));
+    } else if (convo && state === 'listening') {
+      dir = 'down';
+      const vol = convo.getInputVolume();
+      const levels = vol < NOISE_GATE
+        ? [0, 0, 0]
+        : bands(convo.getInputByteFrequencyData(), vol);
+      targets = levels.map(v => Math.max(MIN_BAR, v * HALF * VISITOR_SCALE));
+    } else {
+      // Session over: settle back to idle ticks and stop the loop
+      heights.fill(TICK);
+      draw('centre');
+      waveFrame = undefined;
+      return;
+    }
+
+    targets.forEach((target, i) => { heights[i] += (target - heights[i]) * 0.35; });
+    draw(dir);
+    waveFrame = requestAnimationFrame(step);
+  };
+  waveFrame = requestAnimationFrame(step);
 }
 
 // ── Lingering nudge ─────────────────────────────────────────────────────────
@@ -179,9 +272,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const trigger = document.getElementById('agentTrigger');
   if (!trigger) return;
   setState('idle');
+  draw('centre');
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
-    const state = trigger.dataset.state as State;
     if (state === 'connecting') return;
     if (convo) void stop();
     else void start();
