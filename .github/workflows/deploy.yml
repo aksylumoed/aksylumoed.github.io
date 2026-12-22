@@ -1,26 +1,49 @@
-name: Deploy GitHub Pages with LFS
+name: Deploy GitHub Pages
 
 on:
   push:
     branches:
-      - master  # Or your default branch
+      - master
+
+permissions:
+  contents: write  # to push the gh-pages branch
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-        with:
-          lfs: false
-          token: ${{ secrets.GITHUB_TOKEN }}  # Ensure this is correctly referenced
+      - uses: actions/checkout@v4
 
-      - name: Build and Deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build
         run: |
           npm install
           npm run build
-          git config --global user.name 'GitHub Actions'
-          git config --global user.email 'actions@github.com'
-          git add -f dist/
-          git commit -m 'build: compile dist' || echo "No changes to commit"
-          git push -f origin HEAD:gh-pages
 
+      # Only what the website serves goes into _site. Source, agent config,
+      # infrastructure, CLAUDE.md and package files stay out of gh-pages.
+      - name: Stage public files
+        run: |
+          mkdir _site
+          cp -r index.html CNAME main.css style.css title.webp \
+                objects scan notes lab png dist _site/
+          touch _site/.nojekyll
+          echo "Staged:" && ls -A _site
+
+      # gh-pages is rebuilt from scratch on every deploy: one commit holding only _site.
+      - name: Push to gh-pages
+        working-directory: _site
+        run: |
+          git init -q -b gh-pages
+          git config user.name 'GitHub Actions'
+          git config user.email 'actions@github.com'
+          git add -A
+          git commit -q -m "deploy: ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages

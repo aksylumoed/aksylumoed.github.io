@@ -42,7 +42,8 @@ infrastructure/agent/  ElevenLabs agent config (CLI pull: agent, client tools, t
 - `dist/` is **gitignored** — never commit it manually
 - On push to `master`, GitHub Actions (`.github/workflows/deploy.yml`):
   1. Runs `npm install && npm run build` (Webpack → `dist/bundle.js`, `dist/scan.bundle.js`, `dist/agent.bundle.js`)
-  2. Force-adds `dist/` and force-pushes to `gh-pages` branch for Pages serving
+  2. Copies only the public site files (`index.html`, `CNAME`, CSS, `title.webp`, `objects/`, `scan/`, `notes/`, `lab/`, `png/`, `dist/`) into `_site/` and force-pushes that alone to `gh-pages` as a single commit
+- `src/`, `infrastructure/` (incl. the agent config), `CLAUDE.md` and package files are **not** served. A new public page or root asset must be added to the "Stage public files" list in the workflow, or it won't deploy
 - **Do not run `npm run build` locally** — the workflow handles it
 
 ## Git Workflow
