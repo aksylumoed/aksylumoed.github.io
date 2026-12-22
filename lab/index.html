@@ -12,14 +12,17 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Code+Latin&display=swap" rel="stylesheet">
     <!-- Test copy of /objects/ with the voice agent. Unlinked, not indexed, no GoatCounter. -->
     <style>
+      /* Bottom centre, between the description (left) and the arrows (right) */
       .agent-control {
         position: absolute;
-        top: 52px;
-        right: 40px;
+        left: 50%;
+        bottom: 56px;
+        transform: translateX(-50%);
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
+        align-items: center;
         gap: 2px;
+        text-align: center;
         z-index: 10;
       }
       #agentTrigger {
@@ -38,8 +41,9 @@
       .agent-note { font-size: 10px; color: #a0a0a0; }
       @keyframes agent-pulse { 50% { opacity: 0.4; } }
       @media (max-width: 780px) {
-        .agent-control { top: 40px; right: 20px; }
+        .agent-control { bottom: 42px; }
         #agentTrigger { font-size: 12px; }
+        .agent-note { max-width: 90px; }
       }
     </style>
 </head>
