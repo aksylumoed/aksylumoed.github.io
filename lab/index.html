@@ -16,7 +16,7 @@
       .agent-control {
         position: absolute;
         left: 50%;
-        bottom: 56px;
+        bottom: 68px;
         transform: translateX(-50%);
         display: flex;
         flex-direction: column;
@@ -25,25 +25,22 @@
         text-align: center;
         z-index: 10;
       }
+      /* Same look as the "deployed" / "not deployed" label */
       #agentTrigger {
-        font-family: inherit;
-        font-size: 14px;
-        color: #525252;
+        font-family: 'M PLUS Code Latin', monospace;
+        font-size: 11px;
+        font-weight: 400;
+        color: #aaa;
         background: none;
         border: none;
         padding: 0;
         cursor: pointer;
       }
-      #agentTrigger:hover { color: transparent; -webkit-text-stroke: 1px #525252; }
-      #agentTrigger[data-state="listening"],
-      #agentTrigger[data-state="speaking"] { color: #000; }
-      #agentTrigger[data-state="speaking"] { animation: agent-pulse 1.2s ease-in-out infinite; }
-      .agent-note { font-size: 10px; color: #a0a0a0; }
-      @keyframes agent-pulse { 50% { opacity: 0.4; } }
+      #agentTrigger:hover { color: #6f6f6f; }
+      #agentTrigger[data-state="speaking"] { animation: agent-pulse 2s ease-in-out infinite; }
+      @keyframes agent-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
       @media (max-width: 780px) {
-        .agent-control { bottom: 42px; }
-        #agentTrigger { font-size: 12px; }
-        .agent-note { max-width: 90px; }
+        .agent-control { bottom: 66px; }
       }
     </style>
 </head>
@@ -54,7 +51,6 @@
 
     <div class="agent-control">
         <button id="agentTrigger" type="button" title="Talk to an AI voice about the work">[talk]</button>
-        <span class="agent-note">ai voice · may be logged</span>
     </div>
 
     <div id="loadingIndicator">
