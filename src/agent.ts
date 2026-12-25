@@ -7,6 +7,7 @@
 
 import { VoiceConversation } from '@elevenlabs/client';
 import { artworks } from './constants';
+import { pickOpener } from './openers';
 
 const AGENT_ID = 'agent_6301ma9exc4tfcvtz70cwh0z06gg';
 const LINGER_MS = 25_000; // quiet time on one work before the agent may say something
@@ -232,7 +233,10 @@ async function start(): Promise<void> {
     convo = await VoiceConversation.startSession({
       agentId: AGENT_ID,
       connectionType: 'webrtc',
-      dynamicVariables: { current_artwork: current ? spoken(current) : 'number 8' },
+      dynamicVariables: {
+        current_artwork: current ? spoken(current) : 'number 8',
+        opener: pickOpener(current?.id ?? '8'),   // the agent's whole first message
+      },
       clientTools,
       onConnect: () => setState('listening'),
       onDisconnect: () => {

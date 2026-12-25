@@ -4,10 +4,11 @@
             "disable_first_message_interruptions": true,
             "dynamic_variables": {
                 "dynamic_variable_placeholders": {
-                    "current_artwork": "number 9"
+                    "current_artwork": "number 8",
+                    "opener": "Huh. Big one, this. Taller than you, probably."
                 }
             },
-            "first_message": "Huh. {{current_artwork}}. This one's bigger than it looks.",
+            "first_message": "{{opener}}",
             "hinglish_mode": false,
             "language": "en",
             "max_conversation_duration_message": "Ah, I gotta bounce, fam. See ya!",
